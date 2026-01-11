@@ -1,0 +1,59 @@
+"""
+Клиент
+"""
+type Client {
+  id: ID!
+  name: String
+  age: Int
+
+  """
+  Документы клиента (эквивалент GET /clients/{id}/documents)
+  """
+  documents: [Document!]!
+
+  """
+  Родственники клиента (эквивалент GET /clients/{id}/relatives)
+  """
+  relatives: [Relative!]!
+}
+
+"""
+Документ клиента
+"""
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+"""
+Родственник клиента
+"""
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
+
+type Query {
+  """
+  Эквивалент GET /clients/{id}
+  Клиент сам по себе + возможность запросить связанные данные (documents/relatives)
+  """
+  client(id: ID!): Client
+
+  """
+  Эквивалент GET /clients/{id}/documents
+  (оставляем отдельным query для случаев, когда нужно только это)
+  """
+  clientDocuments(clientId: ID!): [Document!]!
+
+  """
+  Эквивалент GET /clients/{id}/relatives
+  (оставляем отдельным query для случаев, когда нужно только это)
+  """
+  clientRelatives(clientId: ID!): [Relative!]!
+}
